@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ProbeCheck study</title>
-<link rel="stylesheet" href="study.css?v=4">
+<link rel="stylesheet" href="study.css?v=5">
 </head>
 <body>
 
@@ -30,7 +30,7 @@
     <h2>What you will do</h2>
     <ol class="plain">
       <li>Read five seams in linear probe experiments, one at a time.</li>
-      <li>Explore the ProbeCheck prototype for up to <span data-fill="sessionMinutes"></span> minutes while thinking aloud. You can finish earlier.</li>
+      <li>Explore the ProbeCheck prototype while thinking aloud.</li>
       <li>Answer open questions aloud about how well the prototype addresses the seams.</li>
     </ol>
     <p>The session takes about <span data-fill="totalMinutes"></span> minutes in total.</p>
@@ -69,23 +69,14 @@
   <p class="note">Seams are “mismatches and cracks” between the assumptions made when building an AI system and the reality of its use (Ehsan et al., 2024).</p>
 </main>
 
-<!-- 3. Timed prototype session with think-aloud -->
+<!-- 3. Prototype session with think-aloud (no time limit) -->
 <section class="session" id="session" hidden aria-label="Prototype session">
   <div class="session-bar">
     <span class="session-title">Prototype session</span>
     <span class="session-tip">Think aloud: say what you are looking at, what you expect, and what surprises you.</span>
-    <span class="timer" id="timer" role="timer" aria-label="Time left">15:00</span>
     <button class="btn primary small" type="button" id="sessionDone">I’m done →</button>
   </div>
   <iframe id="protoFrame" title="ProbeCheck prototype" src="about:blank"></iframe>
-  <div class="timeup" id="timeUp" hidden role="alertdialog" aria-labelledby="timeUpTitle">
-    <div class="card small">
-      <h1 id="timeUpTitle">Time is up</h1>
-      <p>Thank you for exploring ProbeCheck. Finish your thought, then continue to the questions.</p>
-      <div class="actions"><button class="btn primary" type="button" id="timeUpGo">Continue to the questions →</button></div>
-    </div>
-  </div>
-  <p class="sr-only" id="timerStatus" aria-live="polite"></p>
 </section>
 
 <!-- 4. Open questions, answered aloud -->
@@ -121,7 +112,7 @@
   </div>
 </main>
 
-<script src="study-data.js?v=20"></script>
-<script src="study.js?v=4"></script>
+<script src="study-data.js?v=21"></script>
+<script src="study.js?v=5"></script>
 </body>
 </html>

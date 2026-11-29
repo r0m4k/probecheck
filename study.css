@@ -71,12 +71,9 @@ body[data-screen=session] .study-top{display:none}
 .session-bar{display:flex;align-items:center;gap:16px;padding:8px 16px;background:#315b4c;color:#fff}
 .session-title{font-weight:600;font-size:13.5px;white-space:nowrap}
 .session-tip{font-size:13px;opacity:.85;margin-right:auto;min-width:0}
-.timer{font:600 18px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.5px;padding:5px 10px;border-radius:6px;background:#ffffff1f;font-variant-numeric:tabular-nums}
-.timer.low{background:#a33b3b}
 .session-bar .btn.primary{background:#fff;color:#315b4c;border-color:#fff}
 .session-bar .btn.primary:hover{background:#e9f0eb}
 .session iframe{flex:1;width:100%;border:0;background:var(--bg)}
-.timeup{position:absolute;inset:0;display:grid;place-items:center;background:#1b2924a0;padding:20px}
 
 /* Questions */
 .card #questionText{font-size:26px;line-height:1.3}

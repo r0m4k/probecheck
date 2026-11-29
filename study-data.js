@@ -1,7 +1,6 @@
 /* ProbeCheck study: everything a participant sees, in one place so it is easy to edit. */
 
 const STUDY = {
-  sessionMinutes: 15,
   totalMinutes: '30',
 
   // The seams participants review before using the prototype, one at a time,

@@ -1,4 +1,4 @@
-/* ProbeCheck study flow: consent → seams (one at a time) → timed prototype session (think aloud)
+/* ProbeCheck study flow: consent → seams (one at a time) → prototype session (think aloud, no time limit)
    → open questions (answered aloud, recorded by the interviewers) → finish.
    Nothing is stored or sent: this page only guides the session. */
 
@@ -61,37 +61,17 @@
     else startSession();
   });
 
-  /* 3. Timed prototype session. The prototype runs unchanged inside the frame. */
-  let timer = 0, endsAt = 0;
-  const fmt = sec => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+  /* 3. Prototype session, no time limit: the participant ends it with "I'm done".
+     The prototype runs unchanged inside the frame. */
   function startSession() {
     $('#protoFrame').src = 'prototype.html';
-    $('#timeUp').hidden = true;
-    endsAt = Date.now() + STUDY.sessionMinutes * 60 * 1000;
-    let lastMinute = null;
-    const tick = () => {
-      const left = Math.max(0, Math.round((endsAt - Date.now()) / 1000));
-      $('#timer').textContent = fmt(left);
-      $('#timer').classList.toggle('low', left <= 120);
-      const minute = Math.ceil(left / 60);
-      if (minute !== lastMinute && (minute <= 2 || minute % 5 === 0)) {
-        $('#timerStatus').textContent = minute === 0 ? 'Time is up' : `${minute} minute${minute === 1 ? '' : 's'} left`;
-        lastMinute = minute;
-      }
-      if (left === 0) { clearInterval(timer); $('#timeUp').hidden = false; $('#timeUpGo').focus(); }
-    };
-    clearInterval(timer);
-    tick();
-    timer = setInterval(tick, 1000);
     show('session');
   }
   function endSession() {
-    clearInterval(timer);
     $('#protoFrame').src = 'about:blank';
     question = 0; renderQuestion(); show('questions', '#questionText');
   }
   $('#sessionDone').addEventListener('click', endSession);
-  $('#timeUpGo').addEventListener('click', endSession);
 
   /* 4. Open questions, answered aloud. */
   let question = 0;
