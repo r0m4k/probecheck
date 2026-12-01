@@ -1,5 +1,12 @@
 /* ProbeCheck study: everything a participant sees, in one place so it is easy to edit. */
 
+// The question asked about each seam, in three parts, shown one per line.
+const SEAM_QUESTION = [
+  'How well does ProbeCheck surface this seam (specify if it\'s not addressed/partially addressed/addressed, and elaborate on your answer)?',
+  'How well does ProbeCheck address actionability of the seam (specify if it\'s not addressed/partially addressed/addressed, and elaborate on your answer)?',
+  'What could be improved?'
+].join('\n');
+
 const STUDY = {
   totalMinutes: '30',
 
@@ -32,11 +39,11 @@ const STUDY = {
   // First an overall impression, then one question per seam (in the order above, shown with the seam), then open feedback.
   questions: [
     { text: 'What is your overall impression of ProbeCheck, and how helpful could it be to researchers who work with linear probes?' },
-    { seam: 0, text: 'How well does ProbeCheck address this seam? To what degree does it give you clear actions to act on it? What could be improved?' },
-    { seam: 1, text: 'How well does ProbeCheck address this seam? To what degree does it give you clear actions to act on it? What could be improved?' },
-    { seam: 2, text: 'How well does ProbeCheck address this seam? To what degree does it give you clear actions to act on it? What could be improved?' },
-    { seam: 3, text: 'How well does ProbeCheck address this seam? To what degree does it give you clear actions to act on it? What could be improved?' },
-    { seam: 4, text: 'How well does ProbeCheck address this seam? To what degree does it give you clear actions to act on it? What could be improved?' },
+    { seam: 0, text: SEAM_QUESTION },
+    { seam: 1, text: SEAM_QUESTION },
+    { seam: 2, text: SEAM_QUESTION },
+    { seam: 3, text: SEAM_QUESTION },
+    { seam: 4, text: SEAM_QUESTION },
     { text: 'Is there any other feedback you would like to share?' }
   ]
 };

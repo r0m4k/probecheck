@@ -79,7 +79,9 @@
     const q = STUDY.questions[question], n = STUDY.questions.length;
     const seamOf = q.seam != null ? ` · Seam ${q.seam + 1} of ${STUDY.seams.length}` : '';
     $('#questionCount').textContent = `Question ${question + 1} of ${n}${seamOf}`;
-    $('#questionText').textContent = q.text;
+    const parts = q.text.split('\n');   // a multi-part question: one part per line
+    $('#questionText').replaceChildren(...parts.map(t => Object.assign(document.createElement('span'), { textContent: t })));
+    $('#questionText').classList.toggle('multi', parts.length > 1);
     const box = $('#questionSeam');
     box.hidden = q.seam == null;
     if (q.seam != null) {   // same content and layout as the seam screens, below the question

@@ -77,6 +77,9 @@ body[data-screen=session] .study-top{display:none}
 
 /* Questions */
 .card #questionText{font-size:26px;line-height:1.3}
+.card #questionText.multi{font-size:21px}
+.card #questionText.multi span{display:block}
+.card #questionText.multi span+span{margin-top:1em}   /* a blank line between the parts */
 /* A seam shown below its question: the same chip, title and boxes as on the seam screens, smaller. */
 .card .q-seam{margin:4px 0 18px;padding-top:16px;border-top:1px solid var(--line)}
 .seam-heading{font:normal 20px/1.3 Georgia,serif;letter-spacing:-.2px;margin:0 0 10px;color:#1f2d27}
